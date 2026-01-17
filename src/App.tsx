@@ -373,7 +373,7 @@ export default function App() {
       if (hasData) {
         setShowDiscardConfirm(true);
       } else {
-        navigate('/custom_lineage_beta/home');
+        navigate('/custom_lineage_v2/home');
       }
     }
   };
@@ -381,7 +381,7 @@ export default function App() {
   const handleConfirmDiscard = () => {
     setShowDiscardConfirm(false);
     localStorage.removeItem('jsonData');
-    navigate('/custom_lineage_beta/home');
+    navigate('/custom_lineage_v2/home');
   };
 
   const handleCancelDiscard = () => {

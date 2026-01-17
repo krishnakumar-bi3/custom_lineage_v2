@@ -19,7 +19,7 @@ const Home: React.FC = () => {
     try {
       const jsonData = JSON.parse(jsonInput);
       localStorage.setItem('jsonData', JSON.stringify(jsonData));
-      navigate('/custom_lineage_beta/app');
+      navigate('/custom_lineage_v2/app');
     } catch (error) {
       alert('Invalid JSON data. Please check your input and try again.');
     }

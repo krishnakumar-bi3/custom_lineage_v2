@@ -26,7 +26,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const handleLogout = () => {
     logout();
-    navigate('/custom_lineage_beta/login');
+    navigate('/custom_lineage_v2/login');
   };
 
   const getInitials = (name: string) => {

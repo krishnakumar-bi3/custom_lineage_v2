@@ -14,7 +14,7 @@ const Login: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (login(username, password)) {
-      navigate('/custom_lineage_beta/home');
+      navigate('/custom_lineage_v2/home');
     } else {
       setError('Invalid username or password');
     }

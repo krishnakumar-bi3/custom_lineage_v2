@@ -11,7 +11,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   const { isAuthenticated } = useAuth();
   
   if (!isAuthenticated) {
-    return <Navigate to="/custom_lineage_beta/login" replace />;
+    return <Navigate to="/custom_lineage_v2/login" replace />;
   }
   
   return <>{children}</>;

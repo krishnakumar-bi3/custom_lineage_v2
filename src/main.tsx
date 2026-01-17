@@ -14,9 +14,9 @@ const AppRoutes = () => {
 
   return (
     <Routes>
-      <Route path="/custom_lineage_beta/login" element={<Login />} />
+      <Route path="/custom_lineage_v2/login" element={<Login />} />
       <Route
-        path="/custom_lineage_beta/home"
+        path="/custom_lineage_v2/home"
         element={
           <ProtectedRoute>
             <Home />
@@ -24,7 +24,7 @@ const AppRoutes = () => {
         }
       />
       <Route
-        path="/custom_lineage_beta/app"
+        path="/custom_lineage_v2/app"
         element={
           <ProtectedRoute>
             <App />
@@ -32,10 +32,10 @@ const AppRoutes = () => {
         }
       />
       <Route 
-        path="/custom_lineage_beta/*" 
+        path="/custom_lineage_v2/*" 
         element={
           <Navigate 
-            to={isAuthenticated ? "/custom_lineage_beta/home" : "/custom_lineage_beta/login"} 
+            to={isAuthenticated ? "/custom_lineage_v2/home" : "/custom_lineage_v2/login"} 
             replace 
           />
         } 
@@ -44,7 +44,7 @@ const AppRoutes = () => {
         path="*" 
         element={
           <Navigate 
-            to={isAuthenticated ? "/custom_lineage_beta/home" : "/custom_lineage_beta/login"} 
+            to={isAuthenticated ? "/custom_lineage_v2/home" : "/custom_lineage_v2/login"} 
             replace 
           />
         } 
