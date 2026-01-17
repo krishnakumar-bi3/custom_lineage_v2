@@ -1,0 +1,129 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  transition: background-color 0.3s ease;
+}
+
+body.dark-mode {
+  background-color: #0a0a0a;
+}
+
+.navbar {
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* Ensure ReactFlow background is also dark */
+body.dark-mode .react-flow {
+  background-color: #0a0a0a;
+}
+
+body.dark-mode .react-flow__background {
+  background-color: #0a0a0a;
+}
+
+/* Dark mode for background patterns */
+body.dark-mode .react-flow__background .react-flow__background-pattern {
+  color: #333;
+  opacity: 0.4;
+}
+
+body.dark-mode .react-flow__background .react-flow__background-pattern circle {
+  fill: #333;
+}
+
+body.dark-mode .react-flow__background .react-flow__background-pattern path {
+  stroke: #333;
+}
+
+/* Dark mode styles for ReactFlow Controls */
+body.dark-mode .react-flow__controls {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .react-flow__controls-button {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #e5e5e5;
+  fill: #e5e5e5;
+}
+
+body.dark-mode .react-flow__controls-button:hover {
+  background: #2a2a2a;
+  border-color: #444;
+}
+
+body.dark-mode .react-flow__controls-button:disabled {
+  background: #111;
+  border-color: #222;
+  color: #555;
+  fill: #555;
+}
+
+/* Dark mode styles for ReactFlow MiniMap */
+body.dark-mode .react-flow__minimap {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .react-flow__minimap-mask {
+  fill: rgba(255, 255, 255, 0.1);
+  stroke: #666;
+}
+
+body.dark-mode .react-flow__minimap-node {
+  fill: #333;
+  stroke: #555;
+}
+
+/* Dark mode for zoom pan helper and attribution */
+body.dark-mode .react-flow__attribution {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #888;
+}
+
+body.dark-mode .react-flow__attribution a {
+  color: #999;
+}
+
+/* Dark mode for zoom pan helper */
+body.dark-mode .react-flow__panel {
+  background: #1a1a1a;
+  border: 1px solid #333;
+}
+
+/* Enhanced controls button styling */
+body.dark-mode .react-flow__controls-button svg {
+  fill: #e5e5e5;
+}
+
+body.dark-mode .react-flow__controls-button:hover svg {
+  fill: #fff;
+}
+
+body.dark-mode .react-flow__controls-button:disabled svg {
+  fill: #555;
+}
+
+.react-flow {
+  --xy-node-border-radius: 0px;
+  --xy-node-border: none;
+  --xy-node-selected-border: none;
+}
+

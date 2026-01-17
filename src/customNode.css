@@ -1,0 +1,448 @@
+/* Basic node styling - Light mode uses solid colors based on node type */
+.custom-node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px;
+  background: #6b7280; /* Default gray - will be overridden by specific type classes */
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Light mode - Node type specific backgrounds (solid colors) using :has() selector */
+.custom-node:has(.table-icon) {
+  background: #10b981 !important; /* Soft green for tables */
+}
+
+.custom-node:has(.view-icon) {
+  background: #3b82f6 !important; /* Soft blue for views */
+}
+
+.custom-node:has(.dataset-icon) {
+  background: #8b5cf6 !important; /* Soft purple for datasets */
+}
+
+.custom-node:has(.report-icon) {
+  background: #06b6d4 !important; /* Soft cyan for reports */
+}
+
+.custom-node:has(.default-icon) {
+  background: #6b7280 !important; /* Soft gray for default */
+}
+
+.custom-node:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Content area within the node */
+.custom-node-content {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+}
+
+/* Icon container with circular background */
+.icon-container {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.9);
+  transition: background 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* Icon styling */
+.icon {
+  font-size: 16px;
+  font-weight: 400;
+  color: white;
+  transition: transform 0.2s ease;
+  line-height: 1;
+}
+
+.custom-node:hover .icon {
+  transform: scale(1.05);
+}
+
+/* Node type specific icon container backgrounds */
+.table-icon {
+  background: #10b981 !important; /* Green for tables */
+}
+
+.view-icon {
+  background: #3b82f6 !important; /* Blue for views */
+}
+
+.dataset-icon {
+  background: #f59e0b !important; /* Orange for datasets */
+}
+
+.report-icon {
+  background: #ef4444 !important; /* Red for reports */
+}
+
+.default-icon {
+  background: #6b7280 !important; /* Gray for default */
+}
+
+/* Flex container for text and button */
+.text-and-button {
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+  flex-grow: 1;
+  gap: 8px;
+}
+
+/* Styling for node label text */
+.node-label {
+  font-size: 14px;
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.node-label:hover {
+  opacity: 0.8;
+}
+
+/* Button styling */
+.toggle-button {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  cursor: pointer;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  border: none;
+  border-radius: 6px;
+}
+
+.toggle-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.toggle-button:active {
+  transform: scale(0.95);
+}
+
+/* Notification styling */
+.notification {
+  position: absolute;
+  top: -40px;
+  right: 10px;
+  background: #10b981;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+  font-size: 12px;
+  font-weight: 600;
+  animation: slideDown 0.2s ease;
+  z-index: 1000;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dark Mode - Icon background changes to dark */
+body.dark-mode .custom-node,
+body.dark-mode .custom-node:has(.table-icon),
+body.dark-mode .custom-node:has(.view-icon),
+body.dark-mode .custom-node:has(.dataset-icon),
+body.dark-mode .custom-node:has(.report-icon),
+body.dark-mode .custom-node:has(.default-icon) {
+  background: linear-gradient(135deg, #374151 0%, #1f2937 100%) !important;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .custom-node:hover {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .icon-container {
+  /* Base dark mode styling - will be overridden by specific type classes */
+}
+
+/* Dark mode specific icon colors - these override the base colors */
+body.dark-mode .table-icon {
+  background: #059669 !important; /* Darker green for tables */
+}
+
+body.dark-mode .view-icon {
+  background: #2563eb !important; /* Darker blue for views */
+}
+
+body.dark-mode .dataset-icon {
+  background: #d97706 !important; /* Darker orange for datasets */
+}
+
+body.dark-mode .report-icon {
+  background: #dc2626 !important; /* Darker red for reports */
+}
+
+body.dark-mode .default-icon {
+  background: #4b5563 !important; /* Darker gray for default */
+}
+
+/* Ensure icons are white in dark mode */
+body.dark-mode .icon {
+  color: white;
+}
+
+.custom-node.collapsed {
+  height: 40px;
+  overflow: hidden;
+}
+
+body.dark-mode .node-label {
+  color: #e5e7eb;
+}
+
+body.dark-mode .toggle-button {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+body.dark-mode .toggle-button:hover {
+  background: rgba(16, 185, 129, 0.3);
+}
+
+body.dark-mode .notification {
+  background: linear-gradient(90deg, #272928 0%, #3b82f6 100%);
+}
+
+/* ============================================================================
+   REACT FLOW BORDER AND SELECTION REMOVAL - CRITICAL SECTION
+   ============================================================================ */
+
+/* STEP 1: Remove ALL borders from React Flow node wrappers */
+.react-flow__node,
+.react-flow__node.selected,
+.react-flow__node.valid,
+.react-flow__node.invalid,
+.react-flow__node:focus,
+.react-flow__node:focus-visible,
+.react-flow__node-default,
+.react-flow__node-default.selected,
+.react-flow__node-default:focus,
+.react-flow__node-custom,
+.react-flow__node-custom.selected,
+.react-flow__node-custom:focus {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* STEP 2: Remove pseudo-elements that create borders */
+.react-flow__node.selected::after,
+.react-flow__node.selected::before,
+.react-flow__node::after,
+.react-flow__node::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* STEP 3: Remove borders from inner wrapper divs */
+.react-flow__node > div,
+.react-flow__node > div > div {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* STEP 4: Remove ALL resize handles and selection indicators */
+.react-flow__node-resizer,
+.react-flow__node-resizer *,
+.react-flow__node-resizer svg,
+.react-flow__node-resizer circle,
+.react-flow__resize-control,
+.react-flow__resize-control *,
+.react-flow__resize-control svg,
+.react-flow__resize-control circle,
+.react-flow__resize-control__handle,
+.react-flow__resize-control__handle *,
+.react-flow__node-resizer.react-flow__node-resizer-line,
+.react-flow__node-resizer.react-flow__node-resizer-handle,
+[class*="resizer"],
+[class*="resizer"] *,
+[class*="resizer"] svg,
+[class*="resizer"] circle,
+[class*="resize"],
+[class*="resize"] *,
+[class*="resize"] svg,
+[class*="resize"] circle {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+  z-index: -9999 !important;
+  background: transparent !important;
+  border: none !important;
+  stroke: none !important;
+  fill: none !important;
+}
+
+/* STEP 5: Hide selection box */
+.react-flow__selection {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* STEP 6: Remove borders when nodes are selected */
+.react-flow__node.selected .react-flow__node-resizer,
+.react-flow__node.selected .react-flow__node-resizer *,
+.react-flow__node.selected .react-flow__resize-control,
+.react-flow__node.selected .react-flow__resize-control *,
+.react-flow__node.selected .react-flow__resize-control__handle,
+.react-flow__node.selected [class*="resizer"],
+.react-flow__node.selected [class*="resizer"] *,
+.react-flow__node.selected [class*="resize"],
+.react-flow__node.selected [class*="resize"] * {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+  z-index: -9999 !important;
+  stroke: none !important;
+  fill: none !important;
+}
+
+/* STEP 7: Use CSS variables to disable borders at React Flow level */
+.react-flow {
+  --xy-node-border-radius: 0px !important;
+  --xy-node-border: 0px solid transparent !important;
+  --xy-node-selected-border: 0px solid transparent !important;
+  --xy-node-border-width: 0px !important;
+  --xy-node-selected-border-width: 0px !important;
+  --xy-selection-background: transparent !important;
+  --xy-resize-handle-color: transparent !important;
+  --xy-resize-handle-background: transparent !important;
+}
+
+/* STEP 8: Force override with highest specificity for light mode */
+html body .react-flow__nodes .react-flow__node,
+html body .react-flow__nodes .react-flow__node.selected,
+html body .react-flow__nodes .react-flow__node *,
+html body .react-flow__nodes .react-flow__node.selected * {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* STEP 9: Remove inline style borders */
+.react-flow__node[style*="border"],
+.react-flow__node[style*="outline"] {
+  border: none !important;
+  outline: none !important;
+}
+
+/* ============================================================================
+   DARK MODE - SAME OVERRIDES FOR CONSISTENCY
+   ============================================================================ */
+
+body.dark-mode .react-flow__node,
+body.dark-mode .react-flow__node.selected,
+body.dark-mode .react-flow__node.valid,
+body.dark-mode .react-flow__node.invalid,
+body.dark-mode .react-flow__node:focus,
+body.dark-mode .react-flow__node:focus-visible,
+body.dark-mode .react-flow__node-default,
+body.dark-mode .react-flow__node-default.selected,
+body.dark-mode .react-flow__node-default:focus,
+body.dark-mode .react-flow__node-custom,
+body.dark-mode .react-flow__node-custom.selected,
+body.dark-mode .react-flow__node-custom:focus {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+body.dark-mode .react-flow__node.selected::after,
+body.dark-mode .react-flow__node.selected::before,
+body.dark-mode .react-flow__node::after,
+body.dark-mode .react-flow__node::before {
+  display: none !important;
+  content: none !important;
+}
+
+body.dark-mode .react-flow__node > div,
+body.dark-mode .react-flow__node > div > div {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+body.dark-mode .react-flow {
+  --xy-node-border-radius: 0px !important;
+  --xy-node-border: 0px solid transparent !important;
+  --xy-node-selected-border: 0px solid transparent !important;
+  --xy-node-border-width: 0px !important;
+  --xy-node-selected-border-width: 0px !important;
+  --xy-selection-background: transparent !important;
+  --xy-resize-handle-color: transparent !important;
+  --xy-resize-handle-background: transparent !important;
+}
+
+body.dark-mode .react-flow__node-resizer,
+body.dark-mode .react-flow__node-resizer *,
+body.dark-mode .react-flow__resize-control,
+body.dark-mode .react-flow__resize-control *,
+body.dark-mode .react-flow__resize-control__handle,
+body.dark-mode .react-flow__resize-control__handle *,
+body.dark-mode .react-flow__node.selected .react-flow__node-resizer,
+body.dark-mode .react-flow__node.selected .react-flow__resize-control,
+body.dark-mode .react-flow__node.selected .react-flow__resize-control__handle,
+body.dark-mode .react-flow__node.selected [class*="resizer"],
+body.dark-mode .react-flow__node.selected [class*="resize"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+  z-index: -9999 !important;
+  stroke: none !important;
+  fill: none !important;
+}
+
+html body.dark-mode .react-flow__nodes .react-flow__node,
+html body.dark-mode .react-flow__nodes .react-flow__node.selected,
+html body.dark-mode .react-flow__nodes .react-flow__node *,
+html body.dark-mode .react-flow__nodes .react-flow__node.selected * {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+body.dark-mode .react-flow__node[style*="border"],
+body.dark-mode .react-flow__node[style*="outline"] {
+  border: none !important;
+  outline: none !important;
+}

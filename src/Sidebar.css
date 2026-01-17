@@ -1,0 +1,325 @@
+/* Sidebar.css (Updated with Dark Mode Logo) */
+.sidebar {
+  width: 200px;
+  background: white;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  height: 100vh;
+  position: relative;
+}
+
+.sidebar.collapsed {
+  width: 60px;
+}
+
+.sidebar-header {
+  padding: 20px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  min-height: 80px;
+}
+
+.sidebar.collapsed .sidebar-header {
+  padding: 15px 10px;
+  justify-content: center;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex: 1;
+}
+
+.sidebar.collapsed .logo-container:hover {
+  transform: scale(1.1);
+}
+
+.sidebar-logo {
+  max-width: 100%;
+  height: auto;
+  transition: all 0.3s ease;
+}
+
+.full-logo {
+  max-height: 40px;
+}
+
+.collapsed-logo {
+  max-height: 35px;
+  width: 35px;
+}
+
+.full-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  text-align: center;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+/* Dark Mode Logo Color Change */
+body.dark-mode .sidebar-logo {
+  filter: brightness(0) invert(1);
+}
+
+body.dark-mode .logo-text {
+  color: #d1d5db;
+}
+
+.collapse-button {
+  position: absolute;
+  right: 1px;
+  top: 58%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
+.sidebar.collapsed .collapse-button {
+  display: none;
+}
+
+.collapse-button:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 0;
+  overflow: hidden;
+}
+
+.sidebar-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sidebar.collapsed .sidebar-button {
+  padding: 12px;
+  justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-button span {
+  display: none;
+}
+
+.sidebar-button:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.sidebar-button.active {
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 500;
+}
+
+/* Profile Section */
+.sidebar-profile {
+  padding: 16px;
+  border-top: 1px solid #e5e7eb;
+  position: relative;
+}
+
+.profile-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.sidebar.collapsed .profile-button {
+  justify-content: center;
+}
+
+.profile-button:hover {
+  background: #f3f4f6;
+}
+
+.profile-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.profile-username {
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar.collapsed .profile-username {
+  display: none;
+}
+
+.logout-dropdown {
+  position: absolute;
+  bottom: 70px;
+  left: 16px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 8px;
+  min-width: 150px;
+  z-index: 1000;
+}
+
+.logout-dropdown.collapsed {
+  left: 70px;
+}
+
+.logout-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #dc2626;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.logout-button:hover {
+  background: #fee2e2;
+}
+
+/* Dark Mode */
+body.dark-mode .sidebar {
+  background: #1a1a1a;
+  border-right-color: #2a2a2a;
+}
+
+body.dark-mode .sidebar-header {
+  border-bottom-color: #2a2a2a;
+}
+
+body.dark-mode .collapse-button {
+  background: #1a1a1a;
+  border-color: #2a2a2a;
+  color: #9ca3af;
+}
+
+body.dark-mode .collapse-button:hover {
+  background: #262626;
+  border-color: #374151;
+  color: #e5e7eb;
+}
+
+body.dark-mode .sidebar-button {
+  color: #9ca3af;
+}
+
+body.dark-mode .sidebar-button:hover {
+  background: #262626;
+  color: #e5e7eb;
+}
+
+body.dark-mode .sidebar-button.active {
+  background: #1e3a5f;
+  color: #60a5fa;
+}
+
+body.dark-mode .profile-button:hover {
+  background: #262626;
+}
+
+body.dark-mode .profile-username {
+  color: #e5e7eb;
+}
+
+body.dark-mode .logout-dropdown {
+  background: #1a1a1a;
+  border-color: #2a2a2a;
+}
+
+body.dark-mode .logout-button:hover {
+  background: #262626;
+}
+
+body.dark-mode .sidebar-profile {
+  border-top-color: #2a2a2a;
+}
+
+/* Sidebar divider */
+.sidebar-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 16px 0;
+  border: none;
+}
+
+body.dark-mode .sidebar-divider {
+  background: #2a2a2a;
+}
+
+/* Action buttons styling */
+.sidebar-button.action-button {
+  opacity: 0.8;
+  font-size: 14px;
+}
